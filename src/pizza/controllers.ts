@@ -1,4 +1,4 @@
-import { Context, helpers } from 'https://deno.land/x/oak@v6.0.1/mod.ts';
+import { Context, helpers } from 'https://deno.land/x/oak@v13.2.5/mod.ts';
 import Pizza from './pizza.ts';
 
 export async function findAll({ response }: Context) {
@@ -49,8 +49,7 @@ export async function create(context: Context) {
         // pizza.description = '이게피자라고?';
         // await pizza.save();
 
-        const body = request.body({ type: 'json' });
-        const pizza = await body.value;
+        const pizza = await request.body.json();
         const result = await Pizza.create(pizza);
 
         response.status = 200;
@@ -69,8 +68,7 @@ export async function update(context: Context) {
     const { id } = helpers.getQuery(context, { mergeParams: true });
 
     try {
-        const body = request.body({ type: 'json' });
-        const pizza = await body.value;
+        const pizza = await request.body.json();
         await Pizza.where('id', id).update(pizza);
 
         response.status = 200;

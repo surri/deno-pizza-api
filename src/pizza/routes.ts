@@ -1,4 +1,4 @@
-import { Router } from 'https://deno.land/x/oak@v6.0.1/mod.ts';
+import { Router } from 'https://deno.land/x/oak@v13.2.5/mod.ts';
 import { create, findAll, findOne, remove, update } from './controllers.ts';
 
 const router = (router: Router) => {
