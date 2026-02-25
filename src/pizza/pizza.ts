@@ -1,4 +1,4 @@
-import { DataTypes, Model } from 'https://deno.land/x/denodb/mod.ts';
+import { DataTypes, Model } from 'https://deno.land/x/denodb@v1.4.0/mod.ts';
 import database from '../../database.ts';
 
 class Pizza extends Model {

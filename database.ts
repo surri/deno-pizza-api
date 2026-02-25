@@ -1,7 +1,7 @@
-import { MySQLConnector, Database } from 'https://deno.land/x/denodb/mod.ts';
-import { config } from "https://deno.land/std@0.137.0/dotenv/mod.ts";
+import { MySQLConnector, Database } from 'https://deno.land/x/denodb@v1.4.0/mod.ts';
+import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 
-const env = await config();
+const env = await load();
 
 export default new Database(
     new MySQLConnector({

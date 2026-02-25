@@ -1,7 +1,7 @@
-import { Application } from "https://deno.land/x/oak@v6.0.1/mod.ts";
-import { config } from "https://deno.land/std@0.137.0/dotenv/mod.ts";
+import { Application } from "https://deno.land/x/oak@v13.2.5/mod.ts";
+import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
 import router from "./src/routes/routes.ts"
-const env = await config();
+const env = await load();
 const port = Number(env.PORT) || 3000;
 const app = new Application();
 
